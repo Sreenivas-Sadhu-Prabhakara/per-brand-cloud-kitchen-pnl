@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Per-Brand Cloud-Kitchen P&amp;L · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for cloud kitchens running several virtual brands: allocates shared rent, labour and prep costs by order share, prep time or your own rule over each brand's revenue net of aggregator commission, and shows a monthly per-brand contribution with a keep/kill view.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Per-Brand Kitchen P&amp;L <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food &amp; cloud kitchens · India and the Philippines</p>
+    <h1>Per-brand P&amp;L for a cloud kitchen running several virtual brands</h1>
+    <p class="lede">One kitchen, one rent, one team, four menus on Swiggy, Zomato, GrabFood and foodpanda. The kitchen's books say it made money; they do not say which brand made it — or which brand is quietly eating it. This splits the shared costs by a rule you choose, takes off what each aggregator kept, and tells you brand by brand whether the kitchen would make more or less without it.</p>
+    <div class="who">
+      <span class="pill">Cloud kitchens with two or more virtual brands</span>
+      <span class="pill reg">No statutory rule · management accounting</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>Each month you type in, per brand, what each channel's payout statement says — orders, gross sales, the discounts the brand funded, the commission rate and any other fees — plus the brand's own food cost, packaging and anything else that belongs to it alone. Then you list the costs the brands share: rent, salaried staff, hourly packers, gas and electricity, the manager, the POS subscription. For each shared cost you choose how it is split:</p>
+    <ul>
+      <li><strong>Order share</strong> — a brand that sends out 40 per cent of the orders carries 40 per cent of the cost. Right for packers and dispatch.</li>
+      <li><strong>Prep time</strong> — split by the kitchen minutes each brand used (orders times average minutes per order). Right for rent and cooks: a 12-minute biryani uses the line three times as long as a 4-minute dessert.</li>
+      <li><strong>Net revenue share</strong>, <strong>equal split</strong>, or <strong>manual weights</strong> you type in — for the head chef who spends most of the week on one menu.</li>
+    </ul>
+    <p>And for each shared cost you say whether it is <strong>avoidable</strong>: would it shrink by that brand's share if the brand closed? Hourly packers and metered gas, yes. Rent, salaried staff and software, no — they stay, and fall on the brands that are left.</p>
+
+    <h2>The keep/kill view — why a loss-maker is not always a kill</h2>
+    <p>The tool works every brand down three lines:</p>
+    <ol class="steps">
+      <li><strong>Contribution</strong> = net revenue (gross less discounts, commission and fees) less the brand's own direct costs.</li>
+      <li><strong>Brand margin</strong> = contribution less its share of the avoidable shared costs. This is what the kitchen loses if the brand closes. It is the keep/kill number.</li>
+      <li><strong>Net profit</strong> = brand margin less its share of the fixed shared costs. Fully loaded.</li>
+    </ol>
+    <p>Then one of three readings: <strong>Keep</strong> (profitable fully loaded), <strong>Fix, don't kill</strong> (a fully loaded loss, but a positive brand margin — closing it moves its rent and wages onto the other brands and lowers the kitchen's profit), or <strong>Kill candidate</strong> (it does not cover even the costs that would go with it). For every brand the month is re-run without it, showing the kitchen's profit after the drop and how much more each remaining brand would carry.</p>
+
+    <h2>A worked example</h2>
+    <p>The example kitchen that ships with the tool (every figure invented): three brands, November, ₹3,63,000 of shared costs.</p>
+    <pre>                         Biryani House   Salad Bowls   Dessert Box       Kitchen
+Gross sales                  7,95,000.00   3,50,000.00   1,50,000.00  12,95,000.00
+Net revenue                  5,79,480.00   2,35,325.00     83,737.50   8,98,542.50
+Contribution                 3,00,980.00     67,725.00      4,737.50   3,73,442.50
+Avoidable shared              -46,486.13    -20,914.08    -10,599.79    -78,000.00
+Brand margin                 2,54,493.87     46,810.92     -5,862.29   2,95,442.50
+Fixed shared               -1,77,541.32    -76,384.30    -31,074.38  -2,85,000.00
+Net profit                     76,952.55    -29,573.38    -36,936.67     10,442.50
+Verdict                             Keep  Fix, don't kill  Kill candidate</pre>
+    <p>Both small brands show a loss. A kitchen that closed both would be wrong about one of them:</p>
+    <ul>
+      <li><strong>Close Salad Bowls</strong> and the kitchen goes from <strong>+₹10,442.50 to −₹36,368.42</strong>. Its ₹76,384.30 of rent and wages does not leave with it; Biryani House would carry ₹63,967 more.</li>
+      <li><strong>Close Dessert Box</strong> and the kitchen goes <strong>up to ₹16,304.79</strong>. After a 25 per cent discount war and ₹22,000 of its own ads, it no longer covers even its own packers and gas.</li>
+    </ul>
+    <p>The <strong>Trend</strong> view shows the same brands across months, so one bad month is not mistaken for a pattern: in October, before the discounts, Dessert Box was a <em>fix</em>, not a kill.</p>
+
+    <h2>Who it's for</h2>
+    <p>Cloud-kitchen and dark-kitchen operators in <strong>India</strong> and the <strong>Philippines</strong> running two or more virtual brands out of one kitchen — on Swiggy and Zomato, on GrabFood and foodpanda, or on their own ordering pages. Also the restaurant that has added a delivery-only brand on the side and wants to know whether it pays for its share of the gas.</p>
+
+    <h2>The rules it implements</h2>
+    <p>There is <strong>no statutory rule</strong> behind a per-brand P&amp;L; this is management accounting. What the tool does implement, exactly:</p>
+    <ul>
+      <li><strong>Exact money.</strong> Every amount is an integer number of paise or centavos; percentages are basis points. Commission is rounded half away from zero to the minor unit.</li>
+      <li><strong>Allocation that adds back.</strong> Shared costs are split by the largest-remainder method, so the brand shares of every cost add up to the cost to the paisa — no rounding drift between the brand P&amp;Ls and the kitchen total.</li>
+      <li><strong>Commission base.</strong> Charged on gross less the brand-funded discount by default, or on gross, per channel line, because contracts differ. The rate is whatever your contract says; the tool ships none.</li>
+      <li><strong>Unallocatable costs still count.</strong> A cost split by prep time in a month where nobody entered prep minutes cannot be shared; the tool says so, and still deducts it from the kitchen's profit.</li>
+    </ul>
+    <p>Sales are entered <strong>excluding GST or VAT</strong>, as payout statements show them; how the tax on food delivered through an aggregator is collected and paid is a separate question this tool does not answer. Check current rules with your accountant.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/per-brand-cloud-kitchen-pnl
+cd per-brand-cloud-kitchen-pnl
+go build -o per-brand-cloud-kitchen-pnl .
+./per-brand-cloud-kitchen-pnl
+
+# a different port or data file
+./per-brand-cloud-kitchen-pnl -addr 127.0.0.1:8137 -data ~/kitchen.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to loopback only. To try it before typing your own figures, open <strong>Brands &amp; settings</strong> and load the example kitchen.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file at the path given by <code>-data</code>, written atomically with owner-only permissions. Nothing leaves your machine: no account, no telemetry, no update check, no connection to any aggregator. Each month's P&amp;L downloads as a CSV for your accountant.</p>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Revenue net of the aggregator</h3><p>Commission, brand-funded discounts and every other payout deduction, per channel, with the total deduction shown as a share of gross.</p></div>
+      <div class="feat"><h3>Five allocation drivers</h3><p>Order share, prep time, net revenue share, equal split, or manual weights — chosen per shared cost.</p></div>
+      <div class="feat"><h3>Avoidable vs fixed</h3><p>Mark which shared costs would go with a brand. That one flag is what separates a loss-maker you should fix from one you should close.</p></div>
+      <div class="feat"><h3>Drop-one re-run</h3><p>For every brand, the month re-run without it: the kitchen's profit after, and who absorbs the rent.</p></div>
+      <div class="feat"><h3>Month on month</h3><p>Start next month from this one — same brands, channels, rates and shared costs, sales at zero — and watch the trend.</p></div>
+      <div class="feat"><h3>CSV out</h3><p>The month's P&amp;L as a spreadsheet, plain decimals, formula-safe brand names.</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>A planning aid, not accounts.</strong> The answer is only as good as the drivers you choose: allocating rent by orders rather than prep time can flip a verdict, so try both. It knows only what you typed. It does not read aggregator statements, does not reconcile payouts, and does not compute GST, VAT or income tax. Commission rates, fees and tax treatment differ by contract and change — check current rules and your own contracts.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

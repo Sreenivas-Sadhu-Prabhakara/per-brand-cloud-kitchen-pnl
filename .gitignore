@@ -1,0 +1,15 @@
+# the built binary
+/per-brand-cloud-kitchen-pnl
+/per-brand-cloud-kitchen-pnl.exe
+
+# the figures — sales, costs and margins of a real business, never commit them
+*-data.json
+*-data.json.tmp-*
+brand-pnl-*.csv
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Per-Brand Cloud-Kitchen P&amp;L · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Per-Brand Kitchen P&amp;L <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your figures are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Food &amp; cloud kitchens · India and the Philippines</p>
+    <h1>Which of your virtual brands actually makes money?</h1>
+    <p class="lede">Revenue net of what Swiggy, Zomato, GrabFood or foodpanda keep, less each brand's own costs, less its share of the rent, wages and gas — split by order share, prep time or a rule you choose. Then the question that matters: would the kitchen make more or less without it?</p>
+  </section>
+
+  <div class="monthline">
+    <div class="field">
+      <label for="month">Month</label>
+      <select id="month"></select>
+    </div>
+    <div class="field">
+      <label for="new-month">Start a month <span class="hint">copies brands, channels and shared costs from the month above; sales start at zero</span></label>
+      <div class="inline">
+        <input type="month" id="new-month" aria-label="Month to start">
+        <button class="btn ghost" type="button" id="start-month">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="report" aria-pressed="true">Brand P&amp;L</button>
+    <button type="button" data-tab="enter" aria-pressed="false">Enter figures</button>
+    <button type="button" data-tab="trend" aria-pressed="false">Trend</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Brands &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <section class="panel" data-panel="report">
+    <div id="report"></div>
+  </section>
+
+  <section class="panel" data-panel="enter" hidden>
+    <p class="hint">Type sales excluding GST/VAT, as they appear in each aggregator's payout statement. Amounts take up to two decimals; commas are fine. Nothing is saved until you press <strong>Save month</strong>.</p>
+    <div id="entries"></div>
+    <div class="btnrow">
+      <select id="add-brand-select" aria-label="Brand to add to this month"></select>
+      <button class="btn ghost" type="button" id="add-brand-to-month">Add brand to this month</button>
+    </div>
+    <h3 class="sub">Shared costs</h3>
+    <p class="hint">Mark a cost <strong>avoidable</strong> only if it would shrink by a brand's share were that brand closed — hourly packers, metered gas. Rent, salaried staff and software stay; when a brand closes they fall on the brands left.</p>
+    <div class="tablewrap"><table class="breakdown pools" id="pools"></table></div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="add-pool">Add shared cost</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="save-month">Save month</button>
+      <button class="btn ghost danger" type="button" id="delete-month">Delete this month</button>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="trend" hidden>
+    <p class="hint">Net profit per brand per month, fully loaded. The chip says what the keep/kill test said that month. Brands are ordered by their total brand margin — what they have brought the kitchen over the months shown.</p>
+    <div id="trend"></div>
+  </section>
+
+  <section class="panel" data-panel="settings" hidden>
+    <section class="card">
+      <h2>Kitchen</h2>
+      <div class="row2">
+        <div class="field">
+          <label for="kitchen-name">Name</label>
+          <input type="text" id="kitchen-name" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="currency">Currency <span class="hint">changes only how amounts are shown</span></label>
+          <select id="currency"><option value="INR">INR — ₹</option><option value="PHP">PHP — ₱</option></select>
+        </div>
+      </div>
+      <button class="btn primary" type="button" id="save-kitchen">Save</button>
+    </section>
+    <section class="card">
+      <h2>Brands</h2>
+      <ul class="brandlist" id="brands"></ul>
+      <div class="inline">
+        <input type="text" id="new-brand" maxlength="80" placeholder="New brand name" aria-label="New brand name">
+        <button class="btn ghost" type="button" id="add-brand">Add brand</button>
+      </div>
+    </section>
+    <section class="card" id="example-card">
+      <h2>Try it with an example</h2>
+      <p class="hint">Loads an invented three-brand kitchen with two months of figures. Only works while the kitchen is empty — it never overwrites your own figures.</p>
+      <button class="btn ghost" type="button" id="load-example">Load the example kitchen</button>
+    </section>
+    <section class="card">
+      <h2>Your data</h2>
+      <p class="hint">Everything is in one JSON file on this machine. Back it up by copying it. Nothing is sent anywhere.</p>
+      <p class="mono" id="data-file-full"></p>
+    </section>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
